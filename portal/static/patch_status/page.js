@@ -377,7 +377,10 @@ function title(s) { return s.el.querySelector('h2').firstChild.textContent.repla
 
 function update() {
 	measure();
-	var line = filter.getBoundingClientRect().bottom + 2;
+	// A section is the current one once its heading reaches the band under
+	// the search bar, where the sticky heading sits.
+	var first = root.querySelector('section > h2');
+	var line = filter.getBoundingClientRect().bottom + (first ? first.offsetHeight : 0);
 	var visible = sections.filter(function (s) { return !s.el.hidden; });
 	var current = -1;
 	visible.forEach(function (s, i) { if (s.el.getBoundingClientRect().top <= line) current = i; });

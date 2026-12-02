@@ -80,7 +80,9 @@ body { background: var(--ps-bg); }
 .ps section{margin-top:20px;scroll-margin-top:var(--ps-filter-h,0px)}
 .ps section>h2{position:sticky;top:var(--ps-filter-h,0px);z-index:4;margin:0;padding:6px 0;background:var(--ps-bg);cursor:pointer}
 .ps section>h2:hover{color:var(--ps-link)}
-.ps .list thead th{position:sticky;top:calc(var(--ps-filter-h,0px) + var(--ps-h2-h,0px));z-index:3;box-shadow:inset 0 -1px var(--ps-border)}
+/* only where the table has no scroll box: inside one, sticky counts from
+   the box's top and pushes the header row down past the first rows */
+.ps .scroll.fits .list thead th{position:sticky;top:calc(var(--ps-filter-h,0px) + var(--ps-h2-h,0px));z-index:3;box-shadow:inset 0 -1px var(--ps-border)}
 .ps .scroll.fits{overflow:visible}
 /* the next section, at the bottom */
 .ps-next{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;display:flex;max-width:calc(100% - 32px);background:var(--ps-surface);border:1px solid var(--ps-border-strong);border-radius:999px;box-shadow:0 6px 20px var(--ps-shadow);font-size:13px;overflow:hidden}

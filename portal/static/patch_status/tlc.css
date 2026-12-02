@@ -103,7 +103,9 @@
 .ps section > h2 { position: sticky; top: var(--ps-filter-h, 0px); z-index: 4; margin: 0;
                    padding: var(--tlc-space-2) 0; background: var(--tlc-page); cursor: pointer; }
 .ps section > h2:hover { color: var(--tlc-accent); }
-.ps .list thead th { position: sticky; top: calc(var(--ps-filter-h, 0px) + var(--ps-h2-h, 0px)); z-index: 3; }
+/* only where the table has no scroll box: inside one, sticky counts from
+   the box's top and pushes the header row down past the first rows */
+.ps .scroll.fits .list thead th { position: sticky; top: calc(var(--ps-filter-h, 0px) + var(--ps-h2-h, 0px)); z-index: 3; }
 .ps .scroll.fits { overflow: visible; }
 .ps .scroll.fits .list thead th:first-child { border-top-left-radius: var(--tlc-radius); }
 .ps .scroll.fits .list thead th:last-child { border-top-right-radius: var(--tlc-radius); }
