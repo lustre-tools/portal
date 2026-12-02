@@ -24,7 +24,9 @@
 .ps .num { text-align: right; font-variant-numeric: tabular-nums; }
 .ps .sum { border: 1px solid var(--tlc-border); border-radius: var(--tlc-radius); overflow: hidden; margin-bottom: var(--tlc-space-4); }
 .ps .sum td, .ps .sum th { padding: var(--tlc-space-1) var(--tlc-space-3); }
-.ps .scroll { overflow-x: auto; border: 1px solid var(--tlc-border); border-radius: var(--tlc-radius); background: var(--tlc-surface); }
+.ps .scroll { overflow: visible; }
+/* the border is the table's, so a table wider than the window keeps it */
+.ps .scroll > .list { border: 1px solid var(--tlc-border); border-radius: var(--tlc-radius); background: var(--tlc-surface); }
 /* as dense as the classic design's 13px table */
 .ps .list { width: 100%; min-width: 100%; font-size: var(--tlc-text-xs); }
 .ps .list th button { all: unset; cursor: pointer; display: inline-flex; gap: .3em; align-items: center; font-weight: 700; }
@@ -97,18 +99,17 @@
 /* While scrolling, the search bar, the current section's heading and its
    column headers stay at the top (page.js measures their heights); the
    heading takes you back to the start of its section. Column headers can
-   only stick without the table's own scroll box, so a table that fits
-   does without it (page.js decides). */
+   only stick without a scroll box of the table's own, so a table wider
+   than the window widens the page instead. */
 .ps section { margin-top: var(--tlc-space-5); scroll-margin-top: var(--ps-filter-h, 0px); }
 .ps section > h2 { position: sticky; top: var(--ps-filter-h, 0px); z-index: 4; margin: 0;
                    padding: var(--tlc-space-2) 0; background: var(--tlc-page); cursor: pointer; }
 .ps section > h2:hover { color: var(--tlc-accent); }
-/* only where the table has no scroll box: inside one, sticky counts from
-   the box's top and pushes the header row down past the first rows */
-.ps .scroll.fits .list thead th { position: sticky; top: calc(var(--ps-filter-h, 0px) + var(--ps-h2-h, 0px)); z-index: 3; }
-.ps .scroll.fits { overflow: visible; }
-.ps .scroll.fits .list thead th:first-child { border-top-left-radius: var(--tlc-radius); }
-.ps .scroll.fits .list thead th:last-child { border-top-right-radius: var(--tlc-radius); }
+/* rows wider than the window must not show beside the sticky bar and heading */
+.ps .filter, .ps section > h2 { box-shadow: 40rem 0 0 var(--tlc-page); }
+.ps .list thead th { position: sticky; top: calc(var(--ps-filter-h, 0px) + var(--ps-h2-h, 0px)); z-index: 3; }
+.ps .list thead th:first-child { border-top-left-radius: var(--tlc-radius); }
+.ps .list thead th:last-child { border-top-right-radius: var(--tlc-radius); }
 /* the next section, at the bottom */
 .ps-next { position: fixed; left: 50%; bottom: var(--tlc-space-4); transform: translateX(-50%); z-index: 6; display: flex;
            max-width: calc(100% - 2rem); background: var(--tlc-surface); border: 1px solid var(--tlc-border-strong);

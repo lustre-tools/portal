@@ -326,16 +326,6 @@ sections.forEach(function (s) {
 var filter = root.querySelector('.filter');
 var smooth = window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* A table that fits needs no scroll box of its own, and without one its
-   column headers can stick; one that does not fit keeps it. On load,
-   resize and search only: it lays the page out again. */
-function fit() {
-	root.querySelectorAll('.scroll').forEach(function (box) {
-		box.classList.remove('fits');
-		box.classList.toggle('fits', box.firstElementChild.offsetWidth <= box.clientWidth + 1);
-	});
-}
-
 function measure() {
 	var h2 = root.querySelector('section > h2');
 	root.style.setProperty('--ps-filter-h', filter.offsetHeight + 'px');
@@ -407,9 +397,8 @@ function schedule() {
 	requestAnimationFrame(function () { ticking = false; update(); });
 }
 window.addEventListener('scroll', schedule, {passive: true});
-window.addEventListener('resize', function () { fit(); schedule(); });
-q.addEventListener('input', function () { setTimeout(function () { fit(); schedule(); }, 150); });
-age.addEventListener('change', function () { fit(); schedule(); });
-fit();
+window.addEventListener('resize', schedule);
+q.addEventListener('input', function () { setTimeout(schedule, 150); });
+age.addEventListener('change', schedule);
 update();
 })();

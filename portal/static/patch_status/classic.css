@@ -46,7 +46,7 @@ body { background: var(--ps-bg); }
 .ps th,.ps td{border:1px solid var(--ps-border);padding:3px 7px;text-align:left;vertical-align:top}
 .ps th{background:var(--ps-head);white-space:nowrap}.ps .num{text-align:right}
 .ps .sum{margin-bottom:12px}.ps .list{font-size:13px;min-width:100%}
-.ps .scroll{overflow-x:auto}
+.ps .scroll{overflow:visible}
 .ps th button{all:unset;cursor:pointer;font-weight:600}.ps th button:focus-visible{outline:2px solid var(--ps-link)}
 .ps th[aria-sort=ascending] button::after{content:" ▲";font-size:9px}.ps th[aria-sort=descending] button::after{content:" ▼";font-size:9px}
 .ps .mid{text-align:center;white-space:nowrap}.ps .c-change,.ps .c-issue,.ps .c-uploaded,.ps .c-updated{white-space:nowrap}
@@ -75,15 +75,17 @@ body { background: var(--ps-bg); }
 /* While scrolling, the search bar, the current section's heading and its
    column headers stay at the top (page.js measures their heights); the
    heading takes you back to the start of its section. Column headers can
-   only stick without the table's own scroll box, so a table that fits
-   does without it (page.js decides). */
+   only stick without a scroll box of the table's own, so a table wider
+   than the window widens the page instead. */
 .ps section{margin-top:20px;scroll-margin-top:var(--ps-filter-h,0px)}
 .ps section>h2{position:sticky;top:var(--ps-filter-h,0px);z-index:4;margin:0;padding:6px 0;background:var(--ps-bg);cursor:pointer}
 .ps section>h2:hover{color:var(--ps-link)}
-/* only where the table has no scroll box: inside one, sticky counts from
-   the box's top and pushes the header row down past the first rows */
-.ps .scroll.fits .list thead th{position:sticky;top:calc(var(--ps-filter-h,0px) + var(--ps-h2-h,0px));z-index:3;box-shadow:inset 0 -1px var(--ps-border)}
-.ps .scroll.fits{overflow:visible}
+/* rows wider than the window must not show beside the sticky bar and heading */
+.ps .filter,.ps section>h2{box-shadow:40rem 0 0 var(--ps-bg)}
+/* collapsed borders stay behind when a header cell sticks: the heading
+   draws the table's top line, or rows show through it */
+.ps section>h2{box-shadow:40rem 0 0 var(--ps-bg),0 1px 0 var(--ps-border),40rem 1px 0 var(--ps-border)}
+.ps .list thead th{position:sticky;top:calc(var(--ps-filter-h,0px) + var(--ps-h2-h,0px));z-index:3;box-shadow:inset 0 -1px var(--ps-border)}
 /* the next section, at the bottom */
 .ps-next{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;display:flex;max-width:calc(100% - 32px);background:var(--ps-surface);border:1px solid var(--ps-border-strong);border-radius:999px;box-shadow:0 6px 20px var(--ps-shadow);font-size:13px;overflow:hidden}
 .ps-next a{padding:6px 14px;color:var(--ps-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
